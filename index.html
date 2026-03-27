@@ -3,1227 +3,2252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KNISH® — Culture & Heritage</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Barlow:wght@200;300;400;500&family=Barlow+Condensed:wght@200;300;400;500&display=swap" rel="stylesheet">
+<title>KNISH® — Culture & Heritage. Made in India.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
+/* ─────────────────────────────────────────────
+   KNISH® — PREMIUM THEME  (Enhanced v2)
+   Palette: Parchment · Mud · Beige · Gold
+───────────────────────────────────────────── */
 :root {
-  --void: #080807;
-  --surface: #0f0f0d;
-  --surface2: #161613;
-  --gold: #c9a96e;
-  --gold-dim: rgba(201,169,110,0.15);
-  --gold-line: rgba(201,169,110,0.35);
-  --ivory: #f0ece4;
-  --ivory-dim: rgba(240,236,228,0.5);
-  --ivory-ghost: rgba(240,236,228,0.08);
-  --border: rgba(240,236,228,0.07);
+  --parchment:   #F5F0E8;
+  --parchment-d: #EDE6D8;
+  --beige:       #DDD0BC;
+  --beige-d:     #C8B89E;
+  --mud:         #2C1A0E;
+  --mud-m:       #3D2614;
+  --mud-l:       #6B4A32;
+  --white:       #FDFBF7;
+  --gold:        #B8923A;
+  --gold-l:      #D4AA52;
+  --gold-pale:   #E8D5A3;
+  --ink:         #1A1008;
+  --serif:   'Cormorant Garamond', Georgia, serif;
+  --sans:    'Jost', sans-serif;
+  --mono:    'DM Mono', monospace;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --t: 0.4s var(--ease);
+  --t-fast: 0.2s ease;
 }
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior: smooth; }
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  background: var(--void);
-  color: var(--ivory);
-  font-family: 'Barlow', sans-serif;
+  background: var(--parchment);
+  color: var(--mud);
+  font-family: var(--sans);
   font-weight: 300;
   overflow-x: hidden;
-  cursor: none;
+  -webkit-font-smoothing: antialiased;
 }
-
-/* CUSTOM CURSOR */
-#cursor {
-  position: fixed;
-  width: 10px; height: 10px;
-  background: var(--gold);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%,-50%);
-  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
-  mix-blend-mode: difference;
-}
-#cursor-ring {
-  position: fixed;
-  width: 36px; height: 36px;
-  border: 1px solid rgba(201,169,110,0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-}
-body:hover #cursor { opacity:1; }
-a:hover ~ #cursor, button:hover ~ #cursor { width:20px; height:20px; }
-
-/* GRAIN OVERLAY */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   pointer-events: none;
-  z-index: 9997;
-  opacity: 0.4;
+  z-index: 9999;
+  opacity: 0.5;
 }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--parchment-d); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
 
-/* NAV */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 28px 48px;
-  background: linear-gradient(to bottom, rgba(8,8,7,0.95) 0%, transparent 100%);
-  transition: background 0.4s ease;
-}
-nav.scrolled {
-  background: rgba(8,8,7,0.97);
-  border-bottom: 1px solid var(--border);
-  padding: 20px 48px;
-}
 
-.nav-left {
-  display: flex;
-  gap: 36px;
-  align-items: center;
-}
-
-.nav-link {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
+/* ══════════════════════════════════════════
+   ANNOUNCEMENT BAR
+══════════════════════════════════════════ */
+.anno {
+  background: var(--mud);
+  color: var(--parchment);
+  font-family: var(--mono);
+  font-size: 10.5px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(240,236,228,0.45);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  cursor: none;
-}
-.nav-link:hover { color: var(--gold); }
-
-.nav-logo {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  color: var(--ivory);
-  text-decoration: none;
-  cursor: none;
-}
-.nav-logo span { color: var(--gold); font-style: italic; }
-
-.nav-right {
+  height: 36px;
   display: flex;
   align-items: center;
-  gap: 28px;
-}
-
-.nav-cart {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border: 1px solid var(--gold-line);
-  padding: 8px 18px;
-  text-decoration: none;
-  cursor: none;
-  transition: background 0.3s ease;
-}
-.nav-cart:hover { background: var(--gold-dim); }
-
-/* HERO */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 0 80px 0;
-  position: relative;
   overflow: hidden;
+  position: relative;
+  z-index: 300;
 }
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(30,25,15,0.8) 0%, var(--void) 70%);
-}
-
-.hero-giant-text {
-  position: absolute;
-  right: -3%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(160px, 22vw, 340px);
-  font-weight: 300;
-  color: rgba(240,236,228,0.025);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
+.anno-track {
+  display: flex;
   white-space: nowrap;
+  animation: marquee 35s linear infinite;
+}
+.anno-track span { flex-shrink: 0; padding: 0 48px; opacity: 0.92; }
+.anno-track span.dot { opacity: 0.45; padding: 0 8px; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
-.hero-label {
+
+/* ══════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--white);
+  border-bottom: 1px solid var(--beige);
+  transition: box-shadow 0.3s ease;
+}
+.site-header.scrolled { box-shadow: 0 2px 24px rgba(44,26,14,0.08); }
+
+.header-util {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 44px;
+  border-bottom: 1px solid var(--parchment-d);
+}
+.util-left { display: flex; align-items: center; gap: 24px; }
+.util-item {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mud);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--t-fast);
+}
+.util-item:hover { color: var(--gold); }
+.util-right { display: flex; align-items: center; gap: 20px; }
+.util-icon-btn {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--mud-l);
+  transition: color var(--t-fast);
+  border-radius: 50%;
+  background: none;
+}
+.util-icon-btn:hover { color: var(--mud); background: var(--parchment-d); }
+.cart-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mud);
+  color: var(--parchment);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  transition: background var(--t-fast);
+}
+.cart-pill:hover { background: var(--mud-m); }
+.cart-pill svg { flex-shrink: 0; }
+.currency-pick {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--mud-l);
+  background: transparent;
+  border: 1px solid var(--beige);
+  padding: 5px 10px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.currency-pick:hover { border-color: var(--gold); color: var(--gold); }
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 64px;
+}
+.logo-wrap { display: flex; align-items: center; }
+.logo-wrap img {
+  height: 38px; width: auto;
+  filter: brightness(0) saturate(100%);
+  transition: var(--t);
+}
+.logo-wrap:hover img { filter: brightness(0) saturate(100%) invert(35%) sepia(40%) saturate(600%) hue-rotate(20deg) brightness(80%); }
+
+.primary-nav { display: flex; align-items: center; gap: 0; }
+.primary-nav > li { position: relative; }
+.primary-nav > li > a {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mud-l);
+  padding: 0 22px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color var(--t-fast);
+  white-space: nowrap;
+  position: relative;
+}
+.primary-nav > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 22px; right: 22px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease);
+}
+.primary-nav > li > a:hover { color: var(--mud); }
+.primary-nav > li > a:hover::after { transform: scaleX(1); }
+.primary-nav > li > a.active { color: var(--mud); font-weight: 500; }
+.primary-nav > li > a.active::after { transform: scaleX(1); }
+.primary-nav > li > a.tribe-tab { color: var(--gold); font-weight: 500; }
+.primary-nav > li > a.tribe-tab::after { background: var(--gold); }
+.primary-nav > li > a.tribe-tab:hover { color: var(--gold-l); }
+.chevron { width: 10px; height: 10px; transition: transform 0.2s ease; }
+.primary-nav > li:hover .chevron { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-top: 2px solid var(--gold);
+  min-width: 200px;
+  padding: 12px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  box-shadow: 0 12px 40px rgba(44,26,14,0.1);
+}
+.primary-nav > li:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown a {
+  display: block;
+  padding: 10px 22px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--mud-l);
+  text-transform: uppercase;
+  transition: color var(--t-fast), background var(--t-fast), padding-left var(--t-fast);
+}
+.nav-dropdown a:hover { color: var(--mud); background: var(--parchment); padding-left: 28px; }
+.burger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+.burger span { display: block; width: 24px; height: 1.5px; background: var(--mud); }
+
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: calc(100vh - 100px);
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-img { position: absolute; inset: 0; }
+.hero-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.04);
+  animation: hzoom 14s ease-out forwards;
+}
+@keyframes hzoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.00); }
+}
+.hero-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(170deg, rgba(245,240,232,0) 0%, rgba(245,240,232,0.1) 40%, rgba(44,26,14,0.78) 100%);
+}
+.hero-content {
   position: relative;
   z-index: 2;
-  padding: 0 64px;
-  font-family: 'Barlow Condensed', sans-serif;
+  padding: 60px 64px;
+  max-width: 760px;
+  animation: hfadeup 1.1s var(--ease) 0.2s both;
+}
+@keyframes hfadeup {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(62px, 9vw, 128px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.hero-h1 em { font-style: italic; color: var(--gold-pale); }
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  /* FIXED: was rgba 0.65, now much more readable */
+  color: rgba(245,240,232,0.92);
+  line-height: 1.9;
+  margin-bottom: 44px;
+  max-width: 420px;
+  text-transform: uppercase;
+}
+.hero-btns { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+/* Buttons */
+.btn-mud {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--mud);
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 16px 38px;
+  border: 1px solid var(--mud);
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.btn-mud:hover { background: var(--mud-m); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 16px 38px;
+  border: 1px solid rgba(245,240,232,0.5);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.btn-ghost:hover { border-color: var(--gold-pale); color: var(--gold-pale); }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold);
+  color: var(--mud);
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 16px 38px;
+  border: 1px solid var(--gold);
+  transition: background var(--t-fast);
+}
+.btn-gold:hover { background: var(--gold-l); border-color: var(--gold-l); }
+.btn-outline-mud {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--mud);
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 15px 36px;
+  border: 1px solid var(--beige-d);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.btn-outline-mud:hover { border-color: var(--mud); color: var(--mud); }
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 36px; right: 64px;
+  z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  animation: hfadeup 1.2s var(--ease) 0.8s both;
+}
+.hero-scroll-cue span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.5);
+  writing-mode: vertical-rl;
+}
+.scroll-bar {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, rgba(184,146,58,0.8), transparent);
+  animation: scrollpulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollpulse {
+  0%,100% { opacity: 1; transform: scaleY(1); }
+  50%      { opacity: 0.3; transform: scaleY(0.6); }
+}
+
+
+/* ══════════════════════════════════════════
+   SECTION HELPERS
+══════════════════════════════════════════ */
+.eyebrow {
+  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  opacity: 0;
-  animation: fadeUp 1s 0.2s ease forwards;
-}
-.hero-label::before {
-  content: '';
-  width: 40px; height: 1px;
-  background: var(--gold-line);
-}
-
-.hero-h1 {
-  position: relative;
-  z-index: 2;
-  padding: 0 64px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(64px, 9vw, 130px);
-  font-weight: 300;
-  line-height: 0.9;
-  color: var(--ivory);
-  opacity: 0;
-  animation: fadeUp 1s 0.4s ease forwards;
-}
-.hero-h1 em {
-  font-style: italic;
-  color: var(--gold);
-  display: block;
-}
-
-.hero-desc {
-  position: relative;
-  z-index: 2;
-  padding: 0 64px;
-  margin-top: 32px;
-  font-size: 14px;
-  color: var(--ivory-dim);
-  max-width: 420px;
-  line-height: 1.75;
-  opacity: 0;
-  animation: fadeUp 1s 0.6s ease forwards;
-}
-
-.hero-cta-row {
-  position: relative;
-  z-index: 2;
-  padding: 0 64px;
-  margin-top: 40px;
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  opacity: 0;
-  animation: fadeUp 1s 0.8s ease forwards;
-}
-
-.btn-primary {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--void);
-  background: var(--gold);
-  padding: 16px 40px;
-  border: none;
-  cursor: none;
-  text-decoration: none;
-  transition: background 0.3s ease, transform 0.2s ease;
-  display: inline-block;
-}
-.btn-primary:hover { background: #d4b880; transform: translateY(-1px); }
-
-.btn-ghost {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ivory-dim);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: none;
-  transition: color 0.3s ease;
-}
-.btn-ghost:hover { color: var(--ivory); }
-.btn-ghost::after {
-  content: '';
-  width: 28px; height: 1px;
-  background: currentColor;
-  transition: width 0.3s ease;
-}
-.btn-ghost:hover::after { width: 48px; }
-
-.scroll-hint {
-  position: absolute;
-  bottom: 40px; right: 64px;
-  z-index: 2;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(240,236,228,0.2);
-  writing-mode: vertical-rl;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  opacity: 0;
-  animation: fadeIn 1s 1.2s ease forwards;
-}
-.scroll-hint::before {
-  content: '';
-  width: 1px; height: 50px;
-  background: var(--gold-line);
-}
-
-/* TICKER */
-.ticker-wrap {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 0;
-  overflow: hidden;
-}
-.ticker-track {
-  display: flex;
-  gap: 0;
-  animation: ticker 30s linear infinite;
-  white-space: nowrap;
-}
-.ticker-item {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(240,236,228,0.25);
-  padding: 0 48px;
-  flex-shrink: 0;
-}
-.ticker-item.accent { color: var(--gold); }
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* SECTION BASE */
-section {
-  padding: 120px 64px;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-eyebrow {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-bottom: 14px;
 }
-.section-eyebrow::before {
-  content: '';
-  width: 28px; height: 1px;
-  background: var(--gold-line);
-}
-
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 5vw, 68px);
+.eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.55; }
+.section-h {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5.5vw, 72px);
   font-weight: 300;
-  line-height: 1.0;
-  color: var(--ivory);
-  margin-bottom: 56px;
-}
-.section-title em { font-style: italic; color: var(--gold); }
-
-/* INTRO BRAND SECTION */
-.brand-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: end;
-}
-
-.brand-manifesto {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(22px, 3vw, 36px);
-  font-weight: 300;
-  line-height: 1.4;
-  color: var(--ivory);
-}
-.brand-manifesto strong {
-  font-weight: 400;
-  color: var(--gold);
-}
-
-.brand-meta p {
-  font-size: 13px;
-  color: var(--ivory-dim);
-  line-height: 1.8;
-  margin-bottom: 32px;
-}
-
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  margin-top: 48px;
-}
-.stat-box {
-  background: var(--surface);
-  padding: 28px 24px;
-  text-align: center;
-}
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 42px;
-  font-weight: 300;
-  color: var(--gold);
   line-height: 1;
-  margin-bottom: 6px;
+  color: var(--mud);
+  letter-spacing: -0.01em;
 }
-.stat-label {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(240,236,228,0.3);
-}
+.section-h em { font-style: italic; color: var(--gold); }
+.section-h span { display: block; }
+.divider-gold { width: 48px; height: 1px; background: var(--gold); margin: 36px 0; }
 
-/* PRODUCTS */
-.products-section { padding-bottom: 0; }
 
-.products-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 64px;
-}
-
-.view-all {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: none;
-  transition: gap 0.3s ease;
-}
-.view-all::after {
-  content: '→';
-}
-.view-all:hover { gap: 16px; }
-
-/* PRODUCT GRID */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.4fr;
-  gap: 1px;
-  background: var(--border);
-}
-
-.product-card {
-  background: var(--surface);
-  position: relative;
+/* ══════════════════════════════════════════
+   TICKER BAND
+══════════════════════════════════════════ */
+.ticker {
+  background: var(--mud);
   overflow: hidden;
-  cursor: none;
+  padding: 18px 0;
+  border-top: 1px solid rgba(184,146,58,0.25);
+  border-bottom: 1px solid rgba(184,146,58,0.25);
 }
-
-.product-img {
-  aspect-ratio: 3/4;
-  background: var(--surface2);
-  position: relative;
-  overflow: hidden;
+.ticker-track {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
 }
-
-.product-img-placeholder {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 52px);
-  font-weight: 300;
-  color: rgba(201,169,110,0.12);
-  letter-spacing: 0.1em;
-  text-align: center;
-  padding: 20px;
-  line-height: 1.2;
-  transition: color 0.5s ease, font-size 0.5s ease;
-}
-.product-card:hover .product-img-placeholder {
-  color: rgba(201,169,110,0.2);
-}
-
-/* OVERLAY */
-.product-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(8,8,7,0.75);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.product-card:hover .product-overlay { opacity: 1; }
-
-.overlay-meaning {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 13px;
-  font-style: italic;
-  color: var(--gold);
-  letter-spacing: 0.05em;
-}
-
-.overlay-btn {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--void);
-  background: var(--gold);
-  padding: 12px 28px;
-  border: none;
-  cursor: none;
-  transition: background 0.2s ease;
-}
-.overlay-btn:hover { background: #d4b880; }
-
-.product-info {
-  padding: 20px 24px 28px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.product-name {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ivory);
-  margin-bottom: 4px;
-}
-.product-meaning-small {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 12px;
-  font-style: italic;
-  color: rgba(201,169,110,0.55);
-}
-
-.product-price {
-  font-family: 'Cormorant Garamond', serif;
+.ticker-track span {
+  font-family: var(--serif);
   font-size: 22px;
+  font-style: italic;
   font-weight: 300;
-  color: var(--gold);
+  letter-spacing: 0.08em;
+  color: rgba(245,240,232,0.22);
+  padding: 0 40px;
+  flex-shrink: 0;
 }
+.ticker-track span.hi { color: var(--gold); opacity: 0.8; }
 
-/* FEATURED PRODUCT (last card wide) */
-.product-card.featured .product-img {
-  aspect-ratio: auto;
-  min-height: 400px;
-}
-.product-card.featured .product-img-placeholder {
-  font-size: clamp(40px, 6vw, 80px);
-}
-.product-card.featured .product-info {
-  padding: 28px 32px 36px;
-}
-.product-card.featured .product-name {
-  font-size: 13px;
-}
-.product-card.featured .product-price {
-  font-size: 28px;
-}
 
-/* HERITAGE SECTION */
-.heritage-section {
-  background: var(--surface);
-}
-
-.heritage-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.heritage-visual {
-  position: relative;
-  aspect-ratio: 1;
-  border: 1px solid var(--border);
+/* ══════════════════════════════════════════
+   TEMPLE ORNAMENT DIVIDER
+══════════════════════════════════════════ */
+.temple-divider {
+  height: 32px;
+  background: var(--parchment-d);
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
+}
+.temple-divider svg {
+  width: 100%;
+  height: 100%;
+}
+.temple-divider--dark {
+  background: var(--mud);
+}
+
+
+/* ══════════════════════════════════════════
+   MANIFESTO  — expanded with mandala
+══════════════════════════════════════════ */
+.manifesto {
+  background: var(--parchment-d);
+  padding: 130px 64px;
+  text-align: center;
+  position: relative;
   overflow: hidden;
 }
-
-.heritage-circle {
-  width: 60%;
-  height: 60%;
-  border: 1px solid var(--gold-line);
-  border-radius: 50%;
+/* Mandala watermark */
+.manifesto-mandala {
   position: absolute;
-  animation: rotate 30s linear infinite;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88%, 720px);
+  pointer-events: none;
+  opacity: 1;
 }
-.heritage-circle-2 {
-  width: 75%;
-  height: 75%;
-  border: 1px solid rgba(201,169,110,0.08);
-  border-radius: 50%;
+/* Corner ornaments */
+.manifesto-corner {
   position: absolute;
-  animation: rotate 45s linear infinite reverse;
+  width: 80px;
+  height: 80px;
+  opacity: 0.55;
 }
-.heritage-circle-3 {
-  width: 45%;
-  height: 45%;
-  border: 1px solid rgba(201,169,110,0.06);
-  border-radius: 50%;
-  position: absolute;
-  animation: rotate 20s linear infinite;
-}
+.manifesto-corner.tl { top: 28px; left: 48px; }
+.manifesto-corner.tr { top: 28px; right: 48px; transform: scaleX(-1); }
+.manifesto-corner.bl { bottom: 28px; left: 48px; transform: scaleY(-1); }
+.manifesto-corner.br { bottom: 28px; right: 48px; transform: scale(-1,-1); }
 
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.manifesto-eyebrow {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
 }
-
-.heritage-center-text {
+.manifesto blockquote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3.2vw, 46px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--mud);
+  max-width: 860px;
+  margin: 0 auto 32px;
   position: relative;
   z-index: 2;
-  text-align: center;
 }
-.heritage-center-text .big {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 7vw, 88px);
-  font-weight: 300;
-  color: var(--ivory);
-  line-height: 1;
-  display: block;
-}
-.heritage-center-text .sub {
-  font-family: 'Barlow Condensed', sans-serif;
+.manifesto blockquote strong { font-style: normal; font-weight: 600; color: var(--gold); }
+/* FIXED: was opacity 0.5 */
+.manifesto-attr {
+  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--mud-l);
+  opacity: 0.85;
+  position: relative;
+  z-index: 2;
   margin-top: 8px;
-  display: block;
+}
+.manifesto-rule {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 0 auto 32px;
+  position: relative;
+  z-index: 2;
 }
 
-.heritage-content p {
-  font-size: 15px;
-  color: var(--ivory-dim);
-  line-height: 1.85;
-  margin-bottom: 24px;
-}
 
-.word-list {
+/* ══════════════════════════════════════════
+   PRODUCTS
+══════════════════════════════════════════ */
+.products {
+  background: var(--white);
+  padding: 90px 48px;
+}
+.products-top {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  background: var(--border);
-  margin-top: 40px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  padding: 0 4px;
 }
-
-.word-row {
-  background: var(--void);
-  padding: 16px 20px;
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 16px;
-  align-items: center;
-  transition: background 0.3s ease;
-  cursor: none;
-}
-.word-row:hover { background: var(--surface2); }
-
-.word-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--gold);
-  letter-spacing: 0.05em;
-}
-.word-meaning {
-  font-size: 12px;
-  color: rgba(240,236,228,0.45);
-  letter-spacing: 0.03em;
-}
-
-/* MANIFESTO */
-.manifesto-section {
-  text-align: center;
-  padding: 160px 64px;
-  position: relative;
-  overflow: hidden;
-}
-
-.manifesto-section::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  width: 700px; height: 700px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,169,110,0.04);
-  pointer-events: none;
-}
-.manifesto-section::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  width: 450px; height: 450px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,169,110,0.06);
-  pointer-events: none;
-}
-
-.manifesto-quote {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4.5vw, 60px);
-  font-weight: 300;
-  line-height: 1.3;
-  color: var(--ivory);
-  max-width: 900px;
-  margin: 0 auto 48px;
-  position: relative;
-  z-index: 1;
-}
-.manifesto-quote strong {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
-}
-
-.manifesto-sub {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.3em;
+.view-all-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(240,236,228,0.3);
-  position: relative;
-  z-index: 1;
+  color: var(--mud-l);
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--beige-d);
+  transition: color var(--t-fast), border-color var(--t-fast);
 }
-
-/* FOOTER */
-footer {
-  background: var(--surface);
-  padding: 80px 64px 48px;
-  border-top: 1px solid var(--border);
-}
-
-.footer-top {
+.view-all-link:hover { color: var(--gold); border-color: var(--gold); }
+.products-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 64px;
-  padding-bottom: 64px;
-  border-bottom: 1px solid var(--border);
-}
-
-.footer-brand-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  font-weight: 300;
-  letter-spacing: 0.1em;
-  color: var(--ivory);
-  margin-bottom: 20px;
-}
-
-.footer-tagline {
-  font-size: 13px;
-  color: var(--ivory-dim);
-  line-height: 1.7;
-  max-width: 260px;
-  margin-bottom: 32px;
-}
-
-.footer-social {
-  display: flex;
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
-  align-items: center;
 }
-
-.social-link {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 9px;
+.p-card { position: relative; cursor: pointer; background: var(--parchment); }
+.p-card-img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--parchment-d);
+}
+.p-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.65s var(--ease);
+}
+.p-card:hover .p-card-img img { transform: scale(1.05); }
+.p-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--mud);
+  color: var(--parchment);
+  font-family: var(--mono);
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  z-index: 2;
+}
+.p-quick {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: var(--mud);
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 10.5px; font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(240,236,228,0.35);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 8px 14px;
-  transition: color 0.3s, border-color 0.3s;
-  cursor: none;
+  text-align: center;
+  padding: 14px;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--ease);
+  border: none; cursor: pointer;
+  display: block; width: 100%;
 }
-.social-link:hover { color: var(--gold); border-color: var(--gold-line); }
-
-.footer-col-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 9px;
-  letter-spacing: 0.3em;
+.p-card:hover .p-quick { transform: translateY(0); }
+.p-quick:hover { background: var(--mud-m); }
+.p-info { padding: 16px 16px 20px; border-top: 1px solid var(--parchment-d); }
+.p-name {
+  font-family: var(--serif);
+  font-size: 21px; font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--mud);
+  margin-bottom: 4px;
   text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 24px;
+}
+/* FIXED: was opacity 0.7 */
+.p-tagline {
+  font-family: var(--sans);
+  font-size: 11.5px; font-weight: 300;
+  font-style: italic;
+  color: var(--mud-l);
+  opacity: 1;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.p-prices { display: flex; align-items: baseline; gap: 10px; }
+.p-sale { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--gold); }
+/* FIXED: was opacity 0.45 */
+.p-orig {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mud-l);
+  opacity: 0.65;
+  text-decoration: line-through;
 }
 
-.footer-links {
-  list-style: none;
+
+/* ══════════════════════════════════════════
+   CRAFT PILLARS — NEW SECTION
+══════════════════════════════════════════ */
+.craft-pillars {
+  background: var(--mud);
+  padding: 90px 64px;
+  position: relative;
+  overflow: hidden;
+  /* subtle lotus tile background */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='rgba(184,146,58,0.1)' stroke-width='0.7'%3E%3Ccircle cx='45' cy='45' r='38'/%3E%3Ccircle cx='45' cy='45' r='24'/%3E%3Ccircle cx='45' cy='45' r='10'/%3E%3Cpath d='M45 7 L45 83 M7 45 L83 45 M18 18 L72 72 M72 18 L18 72'/%3E%3Ccircle cx='45' cy='7' r='3'/%3E%3Ccircle cx='83' cy='45' r='3'/%3E%3Ccircle cx='45' cy='83' r='3'/%3E%3Ccircle cx='7' cy='45' r='3'/%3E%3Ccircle cx='72' cy='18' r='2'/%3E%3Ccircle cx='72' cy='72' r='2'/%3E%3Ccircle cx='18' cy='72' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+.craft-pillars-top {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.craft-pillars-top .eyebrow { justify-content: center; color: var(--gold-pale); }
+.craft-pillars-top .eyebrow::after { background: var(--gold-pale); }
+.craft-pillars-h {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 300;
+  color: var(--parchment);
+  line-height: 1.1;
+  margin-top: 8px;
+}
+.craft-pillars-h em { font-style: italic; color: var(--gold-pale); }
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  position: relative;
+  z-index: 2;
+}
+.craft-pillar {
+  padding: 56px 48px;
+  border: 1px solid rgba(184,146,58,0.15);
+  position: relative;
+  transition: background var(--t-fast);
+}
+.craft-pillar:hover { background: rgba(184,146,58,0.05); }
+.craft-pillar-num {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 300;
+  color: rgba(184,146,58,0.18);
+  line-height: 1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.craft-pillar-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 28px;
+  color: var(--gold);
+}
+.craft-pillar-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.craft-pillar-name em { font-style: italic; color: var(--gold-pale); }
+.craft-pillar-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.9;
+  /* GOOD: readable on dark */
+  color: rgba(245,240,232,0.78);
+  letter-spacing: 0.03em;
+}
+.craft-pillar-line {
+  width: 32px; height: 1px;
+  background: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0.6;
+}
+
+
+/* ══════════════════════════════════════════
+   SPLIT — BRAND STORY
+══════════════════════════════════════════ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 720px;
+}
+.split-img { position: relative; overflow: hidden; background: var(--beige); }
+.split-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.split:hover .split-img img { transform: scale(1.03); }
+.split-text {
+  background: var(--mud);
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 88px 80px;
+  position: relative;
+  /* Subtle paisley background */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M70 18 C92 18 110 42 104 66 C98 90 76 106 62 92 C48 78 54 52 70 18 Z' fill='none' stroke='rgba(184,146,58,0.07)' stroke-width='1'/%3E%3Cpath d='M70 18 C78 38 80 60 72 80' fill='none' stroke='rgba(184,146,58,0.05)' stroke-width='0.7'/%3E%3Ccircle cx='70' cy='86' r='5' fill='none' stroke='rgba(184,146,58,0.06)' stroke-width='0.7'/%3E%3Ccircle cx='62' cy='46' r='2.5' fill='rgba(184,146,58,0.06)'/%3E%3Ccircle cx='83' cy='60' r='2' fill='rgba(184,146,58,0.05)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+.split-text::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+.split-text .eyebrow { color: var(--gold-pale); }
+.split-text .eyebrow::after { background: var(--gold-pale); }
+.split-h {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--parchment);
+  margin-bottom: 28px;
+}
+.split-h em { font-style: italic; color: var(--gold-pale); }
+/* FIXED: was rgba 0.6 */
+.split-body {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2;
+  color: rgba(245,240,232,0.84);
+  margin-bottom: 16px;
+  max-width: 400px;
+}
+.split-body + .split-body { margin-bottom: 40px; }
+
+
+/* ══════════════════════════════════════════
+   CELEBRITY TRIBE — with paisley bg
+══════════════════════════════════════════ */
+.tribe {
+  background: var(--mud);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M80 22 C104 22 124 48 118 74 C112 100 88 118 72 104 C56 90 62 62 80 22 Z' fill='none' stroke='rgba(184,146,58,0.08)' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  padding: 0 0 100px;
+  overflow: hidden;
+}
+.tribe-hero-banner {
+  background: linear-gradient(135deg, var(--mud) 0%, #1a0a04 50%, #3D2614 100%);
+  border-bottom: 1px solid rgba(184,146,58,0.3);
+  padding: 80px 64px 60px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.tribe-hero-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(184,146,58,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.tribe-as-seen {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.tribe-as-seen::before, .tribe-as-seen::after {
+  content: '';
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.tribe-as-seen::after { transform: scaleX(-1); }
+.tribe-hero-banner h2 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 9vw, 130px);
+  font-weight: 300;
+  line-height: 0.88;
+  color: var(--parchment);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+.tribe-hero-banner h2 em { font-style: italic; color: var(--gold-pale); }
+.tribe-banner-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.45);
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+.tribe-filters {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.tribe-f {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border: 1px solid rgba(245,240,232,0.15);
+  color: rgba(245,240,232,0.45);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.tribe-f:hover, .tribe-f.on {
+  background: var(--gold);
+  color: var(--mud);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.tribe-row {
+  display: flex;
+  gap: 2px;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-top: 2px;
+}
+.tribe-row::-webkit-scrollbar { display: none; }
+.t-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: #0e0704;
+  overflow: hidden;
+  position: relative;
+  transition: flex 0.5s var(--ease);
+  cursor: pointer;
+}
+.t-card:hover { flex: 0 0 420px; }
+.t-card-img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #1a0a04;
+}
+.t-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.8s var(--ease), filter 0.5s ease;
+  filter: sepia(20%) brightness(0.75) contrast(1.1);
+}
+.t-card:hover .t-card-img img {
+  transform: scale(1.06);
+  filter: sepia(0%) brightness(0.85) contrast(1.05);
+}
+.t-card-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(14,7,4,0.98) 0%, rgba(14,7,4,0.5) 40%, transparent 70%),
+    linear-gradient(to bottom, rgba(14,7,4,0.4) 0%, transparent 30%);
+}
+.t-tag {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  background: var(--gold);
+  color: var(--mud);
+  font-family: var(--mono);
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  text-align: center;
+}
+.t-product-peek {
+  position: absolute;
+  bottom: 130px; right: 18px;
+  z-index: 3;
+  width: 72px; height: 72px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  background: var(--parchment);
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.t-card:hover .t-product-peek { opacity: 1; transform: translateX(0); }
+.t-img-name {
+  position: absolute;
+  bottom: 20px; left: 0; right: 0;
+  z-index: 3;
+  padding: 0 22px;
+}
+.t-img-person {
+  font-family: var(--serif);
+  font-size: 38px; font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--parchment);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.t-img-handle {
+  font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-top: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+}
+.t-card:hover .t-img-handle { opacity: 1; transform: translateY(0); }
+.t-body {
+  padding: 20px 22px 24px;
+  background: #0e0704;
+  border-top: 1px solid rgba(184,146,58,0.2);
+}
+.t-wearing-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.t-wearing-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+.t-wearing-bar { flex: 1; height: 1px; background: rgba(184,146,58,0.2); }
+.t-product-name {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--parchment);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+.t-product-desc { display: none; }
+.t-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
-
-.footer-links a {
-  font-size: 13px;
-  color: rgba(240,236,228,0.4);
-  text-decoration: none;
-  transition: color 0.3s;
-  cursor: none;
+.t-shop-btn {
+  font-family: var(--mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  background: var(--gold);
+  color: var(--mud);
+  padding: 10px 20px;
+  border: none; cursor: pointer;
+  transition: background var(--t-fast);
+  display: flex; align-items: center; gap: 8px;
 }
-.footer-links a:hover { color: var(--ivory); }
+.t-shop-btn:hover { background: var(--gold-l); }
+.t-price { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--gold-pale); }
+.t-price span {
+  font-family: var(--mono); font-size: 10px;
+  text-decoration: line-through;
+  color: rgba(245,240,232,0.3);
+  margin-left: 6px; vertical-align: middle;
+}
+.tribe-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 0 0;
+}
+.tribe-arr {
+  width: 52px; height: 52px;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,240,232,0.4);
+  font-size: 20px;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.tribe-arr:hover { background: var(--gold); color: var(--mud); }
 
-.footer-bottom {
+
+/* ══════════════════════════════════════════
+   STATS STRIP — with star/lotus pattern
+══════════════════════════════════════════ */
+.stats {
+  background-color: var(--mud);
+  /* Subtle 8-point star grid */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cg fill='none' stroke='rgba(184,146,58,0.13)' stroke-width='0.7'%3E%3Ccircle cx='50' cy='50' r='38'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3Cpath d='M50 12 L50 88 M12 50 L88 50 M23 23 L77 77 M77 23 L23 77'/%3E%3Ccircle cx='50' cy='12' r='3.5'/%3E%3Ccircle cx='88' cy='50' r='3.5'/%3E%3Ccircle cx='50' cy='88' r='3.5'/%3E%3Ccircle cx='12' cy='50' r='3.5'/%3E%3Ccircle cx='77' cy='23' r='2.5'/%3E%3Ccircle cx='77' cy='77' r='2.5'/%3E%3Ccircle cx='23' cy='77' r='2.5'/%3E%3Ccircle cx='23' cy='23' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  padding: 80px 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
+}
+.stat { text-align: center; flex: 1; position: relative; z-index: 2; }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--gold-pale);
+  line-height: 1;
+}
+/* FIXED: was rgba 0.4 */
+.stat-l {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(245,240,232,0.78);
+  margin-top: 10px;
+}
+.stats-div { width: 1px; height: 64px; background: rgba(245,240,232,0.12); flex-shrink: 0; }
+/* FIXED: was 0.7 opacity, now full white */
+.stats-claim {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--parchment);
+  opacity: 0.92;
+  max-width: 280px;
+  line-height: 1.45;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ══════════════════════════════════════════
+   COLLECTIONS GRID
+══════════════════════════════════════════ */
+.collections { background: var(--white); padding: 90px 48px; }
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.c-card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4/5; cursor: pointer;
+  background: var(--beige);
+}
+.c-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+  filter: sepia(10%) brightness(0.88);
+}
+.c-card:hover img { transform: scale(1.05); filter: sepia(0%) brightness(0.92); }
+.c-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,14,0.88) 0%, rgba(44,26,14,0.12) 60%, transparent 100%);
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 36px;
+  transition: background 0.4s ease;
+}
+.c-card:hover .c-card-overlay { background: linear-gradient(to top, rgba(44,26,14,0.94) 0%, rgba(44,26,14,0.18) 60%, transparent 100%); }
+.c-label {
+  font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  margin-bottom: 8px;
+}
+.c-name {
+  font-family: var(--serif);
+  font-size: 38px; font-weight: 300;
+  line-height: 1.1;
+  color: var(--parchment);
+  margin-bottom: 18px;
+}
+/* FIXED: was rgba 0.45 */
+.c-link {
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.82);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: color var(--t-fast);
+}
+.c-card:hover .c-link { color: var(--gold-pale); }
+.c-link::after { content: '→'; transition: transform 0.2s ease; }
+.c-card:hover .c-link::after { transform: translateX(4px); }
+
+
+/* ══════════════════════════════════════════
+   SOCIAL STRIP
+══════════════════════════════════════════ */
+.social { background: var(--parchment-d); padding: 90px 48px; }
+.social-head { text-align: center; margin-bottom: 56px; }
+.social-handle {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.5vw, 58px);
+  font-weight: 300;
+  color: var(--mud);
+  margin-top: 10px;
+}
+.social-handle a { color: var(--gold); }
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.s-item {
+  aspect-ratio: 1; overflow: hidden;
+  cursor: pointer; position: relative;
+  background: var(--beige);
+}
+.s-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: sepia(12%);
+}
+.s-item:hover img { transform: scale(1.08); filter: sepia(0%); }
+.s-overlay {
+  position: absolute; inset: 0;
+  background: rgba(184,146,58,0.68);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.s-item:hover .s-overlay { opacity: 1; }
+.s-overlay svg { width: 22px; height: 22px; stroke: var(--mud); }
+
+
+/* ══════════════════════════════════════════
+   NEWSLETTER — with jali lattice pattern
+══════════════════════════════════════════ */
+.newsletter {
+  background-color: var(--mud);
+  /* Jali (lattice screen) pattern — gold on dark */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='rgba(184,146,58,0.18)' stroke-width='0.85'%3E%3Cpath d='M36 2 L70 36 L36 70 L2 36 Z'/%3E%3Cpath d='M36 16 L56 36 L36 56 L16 36 Z'/%3E%3Ccircle cx='36' cy='2' r='3'/%3E%3Ccircle cx='70' cy='36' r='3'/%3E%3Ccircle cx='36' cy='70' r='3'/%3E%3Ccircle cx='2' cy='36' r='3'/%3E%3Ccircle cx='36' cy='36' r='9'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  padding: 120px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,146,58,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.newsletter .eyebrow { justify-content: center; color: var(--gold-pale); }
+.newsletter .eyebrow::after { background: var(--gold-pale); }
+.newsletter-h {
+  font-family: var(--serif);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 300;
+  color: var(--parchment);
+  margin: 16px 0 20px;
+  position: relative;
+  z-index: 2;
+}
+.newsletter-h em { font-style: italic; color: var(--gold-pale); }
+/* FIXED: was rgba 0.45 */
+.newsletter-sub {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(245,240,232,0.8);
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 2;
+}
+.nl-form {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.nl-input {
+  flex: 1;
+  background: rgba(245,240,232,0.09);
+  border: 1px solid rgba(245,240,232,0.22);
+  border-right: none;
+  color: var(--parchment);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 18px 24px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.nl-input::placeholder { color: rgba(245,240,232,0.4); }
+.nl-input:focus { border-color: var(--gold); }
+.nl-btn {
+  background: var(--gold);
+  color: var(--mud);
+  font-family: var(--sans);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 18px 36px;
+  border: none; cursor: pointer;
+  transition: background var(--t-fast);
+  white-space: nowrap;
+}
+.nl-btn:hover { background: var(--gold-l); }
+/* FIXED: was rgba 0.2 */
+.nl-note {
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.15em;
+  color: rgba(245,240,232,0.52);
+  margin-top: 22px;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  background: var(--mud);
+  border-top: 1px solid rgba(245,240,232,0.08);
+  padding: 84px 64px 44px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+.footer-logo {
+  height: 36px; width: auto;
+  filter: brightness(0) invert(0.92) sepia(10%);
+  margin-bottom: 22px;
+}
+/* FIXED: was rgba 0.4 */
+.footer-tagline {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic; font-weight: 300;
+  color: rgba(245,240,232,0.72);
+  line-height: 1.9;
+  max-width: 260px;
+  margin-bottom: 30px;
+}
+.footer-socials { display: flex; gap: 10px; }
+.fs-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(245,240,232,0.18);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(245,240,232,0.55);
+  font-size: 14px;
+  transition: all var(--t-fast);
+}
+.fs-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(184,146,58,0.08); }
+.footer-col-h {
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 14px; }
+/* FIXED: was rgba 0.4 */
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 13px; font-weight: 300;
+  color: rgba(245,240,232,0.65);
+  letter-spacing: 0.03em;
+  transition: color var(--t-fast);
+}
+.footer-links a:hover { color: var(--parchment); }
+.footer-bottom {
+  border-top: 1px solid rgba(245,240,232,0.1);
   padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 16px;
 }
-
+/* FIXED: was rgba 0.22 */
 .footer-copy {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: rgba(240,236,228,0.2);
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.15em;
+  color: rgba(245,240,232,0.6);
   text-transform: uppercase;
 }
-
-/* ANIMATIONS */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+.payment-row { display: flex; gap: 8px; }
+/* FIXED: was rgba 0.25 */
+.pay-chip {
+  background: rgba(245,240,232,0.07);
+  border: 1px solid rgba(245,240,232,0.14);
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 8px; letter-spacing: 0.1em;
+  color: rgba(245,240,232,0.58);
+  text-transform: uppercase;
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.footer-legal { display: flex; gap: 20px; }
+/* FIXED: was rgba 0.2 */
+.footer-legal a {
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.1em;
+  color: rgba(245,240,232,0.52);
+  text-transform: uppercase;
+  transition: color var(--t-fast);
 }
+.footer-legal a:hover { color: var(--gold); }
 
+/* Footer ornamental top border */
+.footer-ornament {
+  text-align: center;
+  margin-bottom: 48px;
+  opacity: 0.35;
+}
+.footer-ornament svg { width: 100%; max-width: 800px; }
+
+
+/* ══════════════════════════════════════════
+   WHATSAPP FLOAT
+══════════════════════════════════════════ */
+.wa-float {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 500;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
-.reveal.in { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb { background: var(--gold-line); }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  nav { padding: 22px 28px; }
-  .nav-left, .nav-right { display: none; }
-  section { padding: 80px 28px; }
-  .hero { padding: 0 0 60px 0; }
-  .hero-h1, .hero-label, .hero-desc, .hero-cta-row { padding: 0 28px; }
-  .scroll-hint { right: 28px; }
-  .brand-intro { grid-template-columns: 1fr; gap: 40px; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
-  .product-card.featured { display: none; }
-  .heritage-grid { grid-template-columns: 1fr; gap: 40px; }
-  .heritage-visual { aspect-ratio: 1; max-width: 320px; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .manifesto-section { padding: 100px 28px; }
-  footer { padding: 60px 28px 40px; }
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1200px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .collections-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .header-util { padding: 0 28px; }
+  .header-main { padding: 0 28px; }
+  .craft-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .primary-nav { display: none; }
+  .burger { display: flex; }
+  .header-main { padding: 0 24px; }
+  .header-util { padding: 0 24px; }
+  .split { grid-template-columns: 1fr; }
+  .split-img { aspect-ratio: 16/9; }
+  .tribe-top { flex-direction: column; align-items: flex-start; padding: 0 28px; }
+  .tribe-row { padding: 0 28px; }
+  .tribe-arrows { padding: 24px 28px 0; }
+  .stats { flex-wrap: wrap; justify-content: center; padding: 56px 32px; }
+  .stats-div { display: none; }
+  .social-grid { grid-template-columns: repeat(3, 1fr); }
+  .craft-grid { grid-template-columns: 1fr; }
+  .craft-pillars { padding: 72px 36px; }
+}
+@media (max-width: 640px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .collections-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-content { padding: 40px 28px; }
+  .hero-h1 { font-size: 60px; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .nl-form { flex-direction: column; }
+  .nl-input { border-right: 1px solid rgba(245,240,232,0.22); }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .social-grid { grid-template-columns: repeat(2, 1fr); }
+  .manifesto { padding: 80px 28px; }
+  .t-card { flex: 0 0 300px; }
+  .manifesto-corner { display: none; }
+  .craft-pillar { padding: 40px 28px; }
 }
 </style>
 </head>
+
 <body>
 
-<!-- CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<!-- NAV -->
-<nav id="mainNav">
-  <div class="nav-left">
-    <a href="#" class="nav-link">Heritage</a>
-    <a href="#" class="nav-link">Collection</a>
-  </div>
-  <a href="#" class="nav-logo">KNISH<span>®</span></a>
-  <div class="nav-right">
-    <a href="#" class="nav-link">About</a>
-    <a href="#" class="nav-cart">Shop Now</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" style="border:none; padding-top:0;">
-  <div class="hero-bg"></div>
-  <div class="hero-giant-text">KNISH</div>
-  <p class="hero-label">Culture &amp; Heritage · Made in India · Worn Global</p>
-  <h1 class="hero-h1">
-    Wear your<br>
-    <em>Heritage.</em>
-  </h1>
-  <p class="hero-desc">Indian culture fused with premium streetwear. Every piece carries a story — ancient, bold, unapologetically yours.</p>
-  <div class="hero-cta-row">
-    <a href="#" class="btn-primary">Explore Collection</a>
-    <a href="#" class="btn-ghost">Our Story</a>
-  </div>
-  <div class="scroll-hint">Scroll</div>
-</section>
-
-<!-- TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-track">
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Made in India</span>
-    <span class="ticker-item">Worn Global</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Culture & Heritage</span>
-    <span class="ticker-item">Indian Streetwear</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">KNISH® 2026</span>
-    <span class="ticker-item">Premium Wearables</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Baagh · Farsh · Ancestral · Sabr · Yaad</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Made in India</span>
-    <span class="ticker-item">Worn Global</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Culture & Heritage</span>
-    <span class="ticker-item">Indian Streetwear</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">KNISH® 2026</span>
-    <span class="ticker-item">Premium Wearables</span>
-    <span class="ticker-item accent">✦</span>
-    <span class="ticker-item">Baagh · Farsh · Ancestral · Sabr · Yaad</span>
-    <span class="ticker-item accent">✦</span>
+<!-- ANNOUNCEMENT BAR -->
+<div class="anno" role="region" aria-label="Site announcement">
+  <div class="anno-track">
+    <span>Free Shipping on Orders Over £60</span>
+    <span class="dot">✦</span>
+    <span>New Drop — Panther Collection Live Now</span>
+    <span class="dot">✦</span>
+    <span>Made in India · Worn Global</span>
+    <span class="dot">✦</span>
+    <span>Use Code KNISH10 — 10% Off First Order</span>
+    <span class="dot">✦</span>
+    <span>Free Shipping on Orders Over £60</span>
+    <span class="dot">✦</span>
+    <span>New Drop — Panther Collection Live Now</span>
+    <span class="dot">✦</span>
+    <span>Made in India · Worn Global</span>
+    <span class="dot">✦</span>
+    <span>Use Code KNISH10 — 10% Off First Order</span>
+    <span class="dot">✦</span>
   </div>
 </div>
 
-<!-- BRAND INTRO -->
-<section>
-  <div class="brand-intro reveal">
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="header-util">
+    <div class="util-left">
+      <span class="util-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Free UK Shipping Over £60
+      </span>
+      <span class="util-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Made in India
+      </span>
+    </div>
+    <div class="util-right">
+      <select class="currency-pick" aria-label="Select currency">
+        <option>GBP £</option>
+        <option>USD $</option>
+        <option>INR ₹</option>
+        <option>EUR €</option>
+        <option>AED د.إ</option>
+      </select>
+      <button class="util-icon-btn" aria-label="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="/account" class="util-icon-btn" aria-label="My Account">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="/wishlist" class="util-icon-btn" aria-label="Wishlist">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a href="/cart" class="cart-pill" aria-label="Shopping bag">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Bag &nbsp;(0)
+      </a>
+    </div>
+  </div>
+
+  <div class="header-main">
+    <a href="/" class="logo-wrap" aria-label="KNISH Home">
+      <img src="https://knish.uk/cdn/shop/files/Logo-10.png" alt="KNISH®" id="headerLogo">
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="primary-nav">
+        <li><a href="/" class="active">Home</a></li>
+        <li>
+          <a href="/collections/all">
+            Shop
+            <svg class="chevron" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="/collections/all">All Products</a></li>
+            <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+            <li><a href="/products/ancestral">Ancestral</a></li>
+            <li><a href="/products/baagh">Baagh</a></li>
+            <li><a href="/products/farsh">Farsh</a></li>
+            <li><a href="/products/sabr">Sabr</a></li>
+            <li><a href="/products/yaad">Yaad</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/collections">
+            Collections
+            <svg class="chevron" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <ul class="nav-dropdown">
+            <li><a href="/collections/panther">Panther Drop</a></li>
+            <li><a href="/collections/heritage">Heritage Icons</a></li>
+            <li><a href="/collections/new-arrivals">Latest Drop</a></li>
+          </ul>
+        </li>
+        <li><a href="#celebrity-tribe" class="tribe-tab" id="tribetab">Celebrity Tribe</a></li>
+        <li><a href="/pages/about">About</a></li>
+        <li><a href="/blogs/news">Stories</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero banner">
+  <div class="hero-img">
+    <img src="https://knish.uk/cdn/shop/files/888.jpg" alt="KNISH — Made in India, Worn Global" loading="eager" fetchpriority="high">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Culture &amp; Heritage — SS 2026</div>
+    <h1 class="hero-h1">Crafting<br><em>Culture</em></h1>
+    <p class="hero-sub">Made in India &nbsp;·&nbsp; Worn Global<br>Indian Heritage Meets the Street</p>
+    <div class="hero-btns">
+      <a href="/collections/all" class="btn-mud">
+        Shop the Drop
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#celebrity-tribe" class="btn-ghost">Celebrity Tribe</a>
+    </div>
+  </div>
+  <div class="hero-scroll-cue">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- TICKER BAND -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="hi">KNISH®</span>
+    <span>Culture &amp; Heritage</span>
+    <span class="hi">Made in India</span>
+    <span>Worn Global</span>
+    <span class="hi">Ancestral · Baagh · Farsh · Sabr · Yaad</span>
+    <span>Streetwear from the Subcontinent</span>
+    <span class="hi">KNISH®</span>
+    <span>Culture &amp; Heritage</span>
+    <span class="hi">Made in India</span>
+    <span>Worn Global</span>
+    <span class="hi">Ancestral · Baagh · Farsh · Sabr · Yaad</span>
+    <span>Streetwear from the Subcontinent</span>
+  </div>
+</div>
+
+
+<!-- MANIFESTO — Expanded with Lotus Mandala -->
+<section class="manifesto">
+
+  <!-- Indian lotus mandala watermark -->
+  <svg class="manifesto-mandala" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+    <g transform="translate(300,300)" fill="none" stroke="#2C1A0E" stroke-width="0.75" opacity="0.055">
+      <!-- Concentric rings -->
+      <circle r="270"/><circle r="238"/><circle r="206"/><circle r="174"/><circle r="142"/><circle r="110"/><circle r="78"/><circle r="46"/><circle r="18"/>
+      <!-- 8 major lotus petals -->
+      <path d="M0,-270 C52,-174 52,-78 0,0 C-52,-78 -52,-174 0,-270"/>
+      <path d="M270,0 C174,52 78,52 0,0 C78,-52 174,-52 270,0"/>
+      <path d="M0,270 C-52,174 -52,78 0,0 C52,78 52,174 0,270"/>
+      <path d="M-270,0 C-174,-52 -78,-52 0,0 C-78,52 -174,52 -270,0"/>
+      <!-- 4 diagonal petals -->
+      <path d="M191,-191 C122,-122 61,-61 0,0 C61,-61 122,-122 191,-191"/>
+      <path d="M191,191 C122,122 61,61 0,0 C61,61 122,122 191,191"/>
+      <path d="M-191,191 C-122,122 -61,61 0,0 C-61,61 -122,122 -191,191"/>
+      <path d="M-191,-191 C-122,-122 -61,-61 0,0 C-61,-61 -122,-122 -191,-191"/>
+      <!-- Inner lotus ring -->
+      <path d="M0,-110 C22,-74 22,-36 0,0 C-22,-36 -22,-74 0,-110"/>
+      <path d="M110,0 C74,22 36,22 0,0 C36,-22 74,-22 110,0"/>
+      <path d="M0,110 C-22,74 -22,36 0,0 C22,36 22,74 0,110"/>
+      <path d="M-110,0 C-74,-22 -36,-22 0,0 C-36,22 -74,22 -110,0"/>
+      <!-- 8-point star -->
+      <polygon points="0,-78 30,-30 78,0 30,30 0,78 -30,30 -78,0 -30,-30" stroke-width="0.6"/>
+      <!-- Dot accents on outer ring -->
+      <circle cx="0" cy="-270" r="4.5" fill="#2C1A0E"/>
+      <circle cx="191" cy="-191" r="3.5" fill="#2C1A0E"/>
+      <circle cx="270" cy="0" r="4.5" fill="#2C1A0E"/>
+      <circle cx="191" cy="191" r="3.5" fill="#2C1A0E"/>
+      <circle cx="0" cy="270" r="4.5" fill="#2C1A0E"/>
+      <circle cx="-191" cy="191" r="3.5" fill="#2C1A0E"/>
+      <circle cx="-270" cy="0" r="4.5" fill="#2C1A0E"/>
+      <circle cx="-191" cy="-191" r="3.5" fill="#2C1A0E"/>
+      <!-- Mid ring dots -->
+      <circle cx="0" cy="-174" r="3" fill="#2C1A0E"/>
+      <circle cx="174" cy="0" r="3" fill="#2C1A0E"/>
+      <circle cx="0" cy="174" r="3" fill="#2C1A0E"/>
+      <circle cx="-174" cy="0" r="3" fill="#2C1A0E"/>
+      <!-- Center lotus -->
+      <circle r="18" fill="rgba(44,26,14,0.03)"/>
+    </g>
+  </svg>
+
+  <!-- Corner temple ornaments -->
+  <svg class="manifesto-corner tl" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <g fill="none" stroke="#B8923A" stroke-width="1">
+      <path d="M4 4 L4 76 M4 4 L76 4"/>
+      <path d="M4 4 Q28 4 28 28 Q28 4 52 4"/>
+      <path d="M4 28 Q28 28 28 52"/>
+      <circle cx="4" cy="4" r="3" fill="#B8923A"/>
+      <circle cx="28" cy="4" r="2"/>
+      <circle cx="4" cy="28" r="2"/>
+      <circle cx="28" cy="28" r="3"/>
+    </g>
+  </svg>
+  <svg class="manifesto-corner tr" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <g fill="none" stroke="#B8923A" stroke-width="1">
+      <path d="M4 4 L4 76 M4 4 L76 4"/>
+      <path d="M4 4 Q28 4 28 28 Q28 4 52 4"/>
+      <path d="M4 28 Q28 28 28 52"/>
+      <circle cx="4" cy="4" r="3" fill="#B8923A"/>
+      <circle cx="28" cy="4" r="2"/>
+      <circle cx="4" cy="28" r="2"/>
+      <circle cx="28" cy="28" r="3"/>
+    </g>
+  </svg>
+  <svg class="manifesto-corner bl" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <g fill="none" stroke="#B8923A" stroke-width="1">
+      <path d="M4 4 L4 76 M4 4 L76 4"/>
+      <path d="M4 4 Q28 4 28 28 Q28 4 52 4"/>
+      <path d="M4 28 Q28 28 28 52"/>
+      <circle cx="4" cy="4" r="3" fill="#B8923A"/>
+      <circle cx="28" cy="4" r="2"/>
+      <circle cx="4" cy="28" r="2"/>
+      <circle cx="28" cy="28" r="3"/>
+    </g>
+  </svg>
+  <svg class="manifesto-corner br" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+    <g fill="none" stroke="#B8923A" stroke-width="1">
+      <path d="M4 4 L4 76 M4 4 L76 4"/>
+      <path d="M4 4 Q28 4 28 28 Q28 4 52 4"/>
+      <path d="M4 28 Q28 28 28 52"/>
+      <circle cx="4" cy="4" r="3" fill="#B8923A"/>
+      <circle cx="28" cy="4" r="2"/>
+      <circle cx="4" cy="28" r="2"/>
+      <circle cx="28" cy="28" r="3"/>
+    </g>
+  </svg>
+
+  <div class="manifesto-eyebrow">— Our Declaration —</div>
+  <div class="manifesto-rule"></div>
+  <blockquote>
+    KNISH is more than a brand — it is a declaration.<br>
+    Every stitch carries the weight of a thousand years of<br>
+    Indian <strong>culture, craft &amp; heritage</strong>,<br>
+    reborn in the language of the streets.
+  </blockquote>
+  <div class="manifesto-rule"></div>
+  <p class="manifesto-attr">Est. India · Worn Global · Culture Is Not Costume</p>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="products" id="shop">
+  <div class="products-top">
     <div>
-      <div class="section-eyebrow">The Brand</div>
-      <p class="brand-manifesto">
-        We don't just make clothes.<br>
-        We make <strong>culture you can wear.</strong>
-      </p>
-      <div class="stats-row" style="margin-top:48px;">
-        <div class="stat-box">
-          <div class="stat-num">5</div>
-          <div class="stat-label">Signature Pieces</div>
+      <div class="eyebrow reveal">Latest Drops</div>
+      <h2 class="section-h reveal d1">The <em>Icons</em></h2>
+    </div>
+    <a href="/collections/all" class="view-all-link reveal">View All →</a>
+  </div>
+
+  <div class="products-grid">
+    <article class="p-card reveal">
+      <div class="p-card-img">
+        <span class="p-badge">Sale</span>
+        <img src="https://knish.uk/cdn/shop/files/product_4.png" alt="ANCESTRAL hoodie" loading="lazy">
+        <a href="/products/ancestral" class="p-quick">Quick Add — Choose Size</a>
+      </div>
+      <div class="p-info">
+        <h3 class="p-name">Ancestral</h3>
+        <p class="p-tagline">Rooted in lineage, worn in pride</p>
+        <div class="p-prices">
+          <span class="p-sale">£35.99</span>
+          <span class="p-orig">£39.99</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">35+</div>
-          <div class="stat-label">Countries</div>
+      </div>
+    </article>
+
+    <article class="p-card reveal d1">
+      <div class="p-card-img">
+        <span class="p-badge">Sale</span>
+        <img src="https://knish.uk/cdn/shop/files/product_5.png" alt="BAAGH hoodie" loading="lazy">
+        <a href="/products/baagh" class="p-quick">Quick Add — Choose Size</a>
+      </div>
+      <div class="p-info">
+        <h3 class="p-name">Baagh</h3>
+        <p class="p-tagline">The tiger within, unleashed</p>
+        <div class="p-prices">
+          <span class="p-sale">£35.99</span>
+          <span class="p-orig">£39.99</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">India Made</div>
+      </div>
+    </article>
+
+    <article class="p-card reveal d2">
+      <div class="p-card-img">
+        <span class="p-badge">Sale</span>
+        <img src="https://knish.uk/cdn/shop/files/product_55_d8d4082b-a996-4c6f-a8b0-31a88cd11d8e.png" alt="FARSH hoodie" loading="lazy">
+        <a href="/products/farsh" class="p-quick">Quick Add — Choose Size</a>
+      </div>
+      <div class="p-info">
+        <h3 class="p-name">Farsh</h3>
+        <p class="p-tagline">The ground beneath your identity</p>
+        <div class="p-prices">
+          <span class="p-sale">£35.99</span>
+          <span class="p-orig">£39.99</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="p-card reveal d3">
+      <div class="p-card-img">
+        <span class="p-badge">Sale</span>
+        <img src="https://knish.uk/cdn/shop/files/product_1_2b1c240a-305d-48b5-94ed-fca66f799821.png" alt="SABR hoodie" loading="lazy">
+        <a href="/products/sabr" class="p-quick">Quick Add — Choose Size</a>
+      </div>
+      <div class="p-info">
+        <h3 class="p-name">Sabr</h3>
+        <p class="p-tagline">Patience. The strength of the still</p>
+        <div class="p-prices">
+          <span class="p-sale">£35.99</span>
+          <span class="p-orig">£39.99</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="p-card reveal d4">
+      <div class="p-card-img">
+        <span class="p-badge">Sale</span>
+        <img src="https://knish.uk/cdn/shop/files/product_3.png" alt="YAAD hoodie" loading="lazy">
+        <a href="/products/yaad" class="p-quick">Quick Add — Choose Size</a>
+      </div>
+      <div class="p-info">
+        <h3 class="p-name">Yaad</h3>
+        <p class="p-tagline">Memory stitched into every thread</p>
+        <div class="p-prices">
+          <span class="p-sale">£35.99</span>
+          <span class="p-orig">£39.99</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ══ CRAFT PILLARS — NEW SECTION ══ -->
+<section class="craft-pillars">
+  <div class="craft-pillars-top reveal">
+    <div class="eyebrow">The KNISH Philosophy</div>
+    <h2 class="craft-pillars-h">What We <em>Stand For</em></h2>
+  </div>
+
+  <div class="craft-grid">
+    <div class="craft-pillar reveal">
+      <div class="craft-pillar-num">01</div>
+      <div class="craft-pillar-line"></div>
+      <svg class="craft-pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M24 4 C30 12 34 18 34 24 C34 30 30 36 24 44"/>
+        <path d="M24 4 C18 12 14 18 14 24 C14 30 18 36 24 44"/>
+        <path d="M4 24 L44 24"/>
+        <circle cx="24" cy="24" r="6"/>
+      </svg>
+      <h3 class="craft-pillar-name">Indian<br><em>Heritage</em></h3>
+      <p class="craft-pillar-desc">Every design draws from centuries of Indian craft — Mughal architecture, Urdu poetry, temple geometry, and the rich textile traditions of the subcontinent. We do not reference culture. We are built from it.</p>
+    </div>
+
+    <div class="craft-pillar reveal d1">
+      <div class="craft-pillar-num">02</div>
+      <div class="craft-pillar-line"></div>
+      <svg class="craft-pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M6 36 L24 8 L42 36 Z"/>
+        <path d="M12 36 L36 36"/>
+        <path d="M18 24 L30 24"/>
+        <circle cx="24" cy="18" r="3"/>
+        <path d="M24 8 L24 5 M14 12 L12 10 M34 12 L36 10"/>
+      </svg>
+      <h3 class="craft-pillar-name">Artisan<br><em>Craft</em></h3>
+      <p class="craft-pillar-desc">Each piece is made in India by skilled hands that know the weight of what they create. Premium fabrics, considered cuts, and printing processes that honour the artwork. Quality is not a feature — it is a responsibility.</p>
+    </div>
+
+    <div class="craft-pillar reveal d2">
+      <div class="craft-pillar-num">03</div>
+      <div class="craft-pillar-line"></div>
+      <svg class="craft-pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M8 40 L8 20 L24 8 L40 20 L40 40 Z"/>
+        <path d="M16 40 L16 28 L24 22 L32 28 L32 40"/>
+        <path d="M20 40 L20 32 L28 32 L28 40"/>
+        <path d="M24 8 L24 4"/>
+        <circle cx="24" cy="4" r="2" fill="currentColor"/>
+      </svg>
+      <h3 class="craft-pillar-name">Global<br><em>Street</em></h3>
+      <p class="craft-pillar-desc">Made in India, designed for every street in the world. KNISH speaks the universal language of streetwear — oversized silhouettes, clean drops, cultural graphics — carrying our roots across every border.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- BRAND STORY SPLIT -->
+<div class="split">
+  <div class="split-img">
+    <img src="https://knish.uk/cdn/shop/files/yr.jpg" alt="KNISH — Culture & Heritage" loading="lazy">
+  </div>
+  <div class="split-text">
+    <div class="eyebrow">Our Story</div>
+    <h2 class="split-h">Culture<br>Is Not<br><em>Costume</em></h2>
+    <div class="divider-gold"></div>
+    <p class="split-body">
+      Born at the intersection of Indian heritage and global streets, KNISH is a declaration of identity. Each piece is a conversation between the ancient and the now — Urdu poetry meets oversized silhouettes, Mughal motifs meet modern cuts.
+    </p>
+    <p class="split-body">
+      We don't borrow culture. We <em>are</em> culture.
+    </p>
+    <a href="/pages/about" class="btn-ghost" style="align-self: flex-start;">
+      Read Our Story →
+    </a>
+  </div>
+</div>
+
+
+<!-- CELEBRITY TRIBE -->
+<section class="tribe" id="celebrity-tribe">
+  <div class="tribe-hero-banner">
+    <div class="tribe-as-seen">As Seen On</div>
+    <h2>Celebrity<br><em>Tribe</em></h2>
+    <p class="tribe-banner-sub">Icons · Artists · Culture-Makers · All Wearing KNISH</p>
+    <div class="tribe-filters">
+      <button class="tribe-f on">All</button>
+      <button class="tribe-f">Celebrities</button>
+      <button class="tribe-f">Influencers</button>
+      <button class="tribe-f">Athletes</button>
+    </div>
+  </div>
+
+  <div class="tribe-row" id="tribeRow">
+    <div class="t-card">
+      <div class="t-card-img">
+        <div class="t-tag">★ Celeb Pick</div>
+        <img src="https://knish.uk/cdn/shop/files/ii.jpg" alt="Faisal Khan" loading="lazy">
+        <img src="https://knish.uk/cdn/shop/files/product_3.png" class="t-product-peek" alt="YAAD" loading="lazy">
+        <div class="t-img-name">
+          <div class="t-img-person">Faisal<br>Khan</div>
+          <div class="t-img-handle">@faisalkhan.official</div>
+        </div>
+      </div>
+      <div class="t-body">
+        <div class="t-wearing-row"><span class="t-wearing-label">Wearing</span><div class="t-wearing-bar"></div></div>
+        <div class="t-product-name">Yaad</div>
+        <div class="t-actions">
+          <a href="/products/yaad" class="t-shop-btn">Shop Now →</a>
+          <div class="t-price">£35.99 <span>£39.99</span></div>
         </div>
       </div>
     </div>
-    <div>
-      <p style="font-size:15px; color:var(--ivory-dim); line-height:1.85; margin-bottom:20px;">
-        KNISH is a UK-based fashion label rooted in the soul of India. Founded on the belief that heritage should be worn with pride — not preserved behind glass.
-      </p>
-      <p style="font-size:15px; color:var(--ivory-dim); line-height:1.85;">
-        Every product name carries meaning — drawn from Urdu, Hindi and Persian. Ancient words, modern cuts. That's KNISH.
-      </p>
-      <div style="margin-top:36px; padding-top:36px; border-top:1px solid var(--border);">
-        <a href="#" class="btn-ghost">Read the full story</a>
+
+    <div class="t-card">
+      <div class="t-card-img">
+        <div class="t-tag">★ Influencer</div>
+        <img src="https://knish.uk/cdn/shop/files/baagh1.jpg" alt="Desi Rizz" loading="lazy">
+        <img src="https://knish.uk/cdn/shop/files/product_5.png" class="t-product-peek" alt="BAAGH" loading="lazy">
+        <div class="t-img-name">
+          <div class="t-img-person">Desi<br>Rizz</div>
+          <div class="t-img-handle">@desi_rizz</div>
+        </div>
+      </div>
+      <div class="t-body">
+        <div class="t-wearing-row"><span class="t-wearing-label">Wearing</span><div class="t-wearing-bar"></div></div>
+        <div class="t-product-name">Baagh</div>
+        <div class="t-actions">
+          <a href="/products/baagh" class="t-shop-btn">Shop Now →</a>
+          <div class="t-price">£35.99 <span>£39.99</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card">
+      <div class="t-card-img">
+        <div class="t-tag">★ Artist</div>
+        <img src="https://knish.uk/cdn/shop/files/888.jpg" alt="Raza Mir" loading="lazy" style="object-position:center top;">
+        <img src="https://knish.uk/cdn/shop/files/product_4.png" class="t-product-peek" alt="ANCESTRAL" loading="lazy">
+        <div class="t-img-name">
+          <div class="t-img-person">Raza<br>Mir</div>
+          <div class="t-img-handle">@razamir.uk</div>
+        </div>
+      </div>
+      <div class="t-body">
+        <div class="t-wearing-row"><span class="t-wearing-label">Wearing</span><div class="t-wearing-bar"></div></div>
+        <div class="t-product-name">Ancestral</div>
+        <div class="t-actions">
+          <a href="/products/ancestral" class="t-shop-btn">Shop Now →</a>
+          <div class="t-price">£35.99 <span>£39.99</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card">
+      <div class="t-card-img">
+        <div class="t-tag">★ Style Icon</div>
+        <img src="https://knish.uk/cdn/shop/files/yaad1.jpg" alt="Sana Malik" loading="lazy">
+        <img src="https://knish.uk/cdn/shop/files/product_1_2b1c240a-305d-48b5-94ed-fca66f799821.png" class="t-product-peek" alt="SABR" loading="lazy">
+        <div class="t-img-name">
+          <div class="t-img-person">Sana<br>Malik</div>
+          <div class="t-img-handle">@sanamalik.co</div>
+        </div>
+      </div>
+      <div class="t-body">
+        <div class="t-wearing-row"><span class="t-wearing-label">Wearing</span><div class="t-wearing-bar"></div></div>
+        <div class="t-product-name">Sabr</div>
+        <div class="t-actions">
+          <a href="/products/sabr" class="t-shop-btn">Shop Now →</a>
+          <div class="t-price">£35.99 <span>£39.99</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-card">
+      <div class="t-card-img">
+        <div class="t-tag">★ Musician</div>
+        <img src="https://knish.uk/cdn/shop/files/yr.jpg" alt="Karma" loading="lazy">
+        <img src="https://knish.uk/cdn/shop/files/product_55_d8d4082b-a996-4c6f-a8b0-31a88cd11d8e.png" class="t-product-peek" alt="FARSH" loading="lazy">
+        <div class="t-img-name">
+          <div class="t-img-person">Karma</div>
+          <div class="t-img-handle">@karma.music</div>
+        </div>
+      </div>
+      <div class="t-body">
+        <div class="t-wearing-row"><span class="t-wearing-label">Wearing</span><div class="t-wearing-bar"></div></div>
+        <div class="t-product-name">Farsh</div>
+        <div class="t-actions">
+          <a href="/products/farsh" class="t-shop-btn">Shop Now →</a>
+          <div class="t-price">£35.99 <span>£39.99</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tribe-arrows">
+    <button class="tribe-arr" id="tPrev">←</button>
+    <button class="tribe-arr" id="tNext">→</button>
+  </div>
+</section>
+
+<!-- STATS with star/lotus tile background -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n">5+</div>
+    <div class="stat-l">Iconic Drops</div>
+  </div>
+  <div class="stats-div"></div>
+  <div class="stat">
+    <div class="stat-n">30+</div>
+    <div class="stat-l">Countries Shipped</div>
+  </div>
+  <div class="stats-div"></div>
+  <div class="stat">
+    <div class="stat-n">100%</div>
+    <div class="stat-l">Made in India</div>
+  </div>
+  <div class="stats-div"></div>
+  <div class="stat">
+    <div class="stat-n">10K+</div>
+    <div class="stat-l">Pieces in the Wild</div>
+  </div>
+  <div class="stats-div"></div>
+  <div class="stats-claim">
+    "Culture &amp; Heritage,<br>Worn by the World."
+  </div>
+</div>
+
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="eyebrow reveal">Shop by Drop</div>
+  <h2 class="section-h reveal d1">The <em>Collections</em></h2>
+
+  <div class="collections-grid">
+    <div class="c-card reveal d1">
+      <img src="https://knish.uk/cdn/shop/files/yr.jpg" alt="New Arrivals" loading="lazy">
+      <div class="c-card-overlay">
+        <div class="c-label">Latest Drop</div>
+        <div class="c-name">New<br>Arrivals</div>
+        <a href="/collections/new-arrivals" class="c-link">Shop Now</a>
+      </div>
+    </div>
+    <div class="c-card reveal d2">
+      <img src="https://knish.uk/cdn/shop/files/888.jpg" alt="Best Sellers" loading="lazy">
+      <div class="c-card-overlay">
+        <div class="c-label">Fan Favourites</div>
+        <div class="c-name">Best<br>Sellers</div>
+        <a href="/collections/all" class="c-link">Shop Now</a>
+      </div>
+    </div>
+    <div class="c-card reveal d3">
+      <img src="https://knish.uk/cdn/shop/files/ii.jpg" alt="Heritage Icons" loading="lazy">
+      <div class="c-card-overlay">
+        <div class="c-label">The Archive</div>
+        <div class="c-name">Heritage<br>Icons</div>
+        <a href="/collections/all" class="c-link">Shop Now</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="products-section" style="padding-bottom:0;">
-  <div class="products-header reveal">
-    <div>
-      <div class="section-eyebrow">The Collection</div>
-      <h2 class="section-title" style="margin-bottom:0;">Current<br><em>Drops.</em></h2>
+
+<!-- INSTAGRAM FEED -->
+<section class="social">
+  <div class="social-head">
+    <div class="eyebrow" style="justify-content:center;">Follow the Movement</div>
+    <div class="social-handle">
+      <a href="https://www.instagram.com/knish.uk/" target="_blank" rel="noopener">@knish.uk</a>
     </div>
-    <a href="#" class="view-all">View All Pieces</a>
   </div>
-
-  <div class="product-grid">
-    <!-- ANCESTRAL -->
-    <div class="product-card reveal">
-      <div class="product-img">
-        <div class="product-img-placeholder">ANCESTRAL</div>
-        <div class="product-overlay">
-          <span class="overlay-meaning">Purkha · पूर्वज</span>
-          <button class="overlay-btn">Add to Bag — £35</button>
-        </div>
-      </div>
-      <div class="product-info">
-        <div>
-          <p class="product-name">Ancestral</p>
-          <p class="product-meaning-small">Of the ancestors</p>
-        </div>
-        <span class="product-price">£35</span>
-      </div>
-    </div>
-
-    <!-- BAAGH -->
-    <div class="product-card reveal reveal-delay-1">
-      <div class="product-img">
-        <div class="product-img-placeholder">BAAGH</div>
-        <div class="product-overlay">
-          <span class="overlay-meaning">Baagh · बाघ</span>
-          <button class="overlay-btn">Add to Bag — £35</button>
-        </div>
-      </div>
-      <div class="product-info">
-        <div>
-          <p class="product-name">Baagh</p>
-          <p class="product-meaning-small">Tiger</p>
-        </div>
-        <span class="product-price">£35</span>
-      </div>
-    </div>
-
-    <!-- SABR -->
-    <div class="product-card reveal reveal-delay-2">
-      <div class="product-img">
-        <div class="product-img-placeholder">SABR</div>
-        <div class="product-overlay">
-          <span class="overlay-meaning">Sabr · صبر</span>
-          <button class="overlay-btn">Add to Bag — £35</button>
-        </div>
-      </div>
-      <div class="product-info">
-        <div>
-          <p class="product-name">Sabr</p>
-          <p class="product-meaning-small">Patience</p>
-        </div>
-        <span class="product-price">£35</span>
-      </div>
-    </div>
-
-    <!-- FARSH (FEATURED) -->
-    <div class="product-card featured reveal reveal-delay-3">
-      <div class="product-img">
-        <div class="product-img-placeholder">FARSH<br><span style="font-size:0.45em; display:block; margin-top:12px; color:rgba(201,169,110,0.2); letter-spacing:0.05em;">فرش</span></div>
-        <div class="product-overlay">
-          <span class="overlay-meaning">Farsh · فرش</span>
-          <button class="overlay-btn">Add to Bag — £35</button>
-        </div>
-      </div>
-      <div class="product-info">
-        <div>
-          <p class="product-name">Farsh</p>
-          <p class="product-meaning-small">Carpet · The Ground Beneath</p>
-        </div>
-        <span class="product-price">£35</span>
-      </div>
-    </div>
+  <div class="social-grid">
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/product_4.png" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/product_5.png" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/baagh1.jpg" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/yaad1.jpg" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/product_1_2b1c240a-305d-48b5-94ed-fca66f799821.png" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
+    <div class="s-item"><img src="https://knish.uk/cdn/shop/files/product_3.png" alt="" loading="lazy"><div class="s-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div></div>
   </div>
 </section>
 
-<!-- HERITAGE SECTION -->
-<section class="heritage-section">
-  <div class="heritage-grid reveal">
-    <div>
-      <div class="section-eyebrow">The Meaning</div>
-      <h2 class="section-title">Every name<br><em>tells a story.</em></h2>
-      <p style="font-size:15px; color:var(--ivory-dim); line-height:1.85; margin-bottom:16px;">
-        Our product names are drawn from Urdu, Hindi, and Persian — languages that have shaped the subcontinent for centuries.
-      </p>
-      <p style="font-size:15px; color:var(--ivory-dim); line-height:1.85;">
-        When you wear KNISH, you carry that weight — lightly, beautifully.
-      </p>
 
-      <div class="word-list" style="margin-top:40px;">
-        <div class="word-row">
-          <span class="word-name">ANCESTRAL</span>
-          <span class="word-meaning">Of the forefathers · पूर्वज</span>
-        </div>
-        <div class="word-row">
-          <span class="word-name">BAAGH</span>
-          <span class="word-meaning">Tiger · बाघ · Fierce & Untamed</span>
-        </div>
-        <div class="word-row">
-          <span class="word-name">FARSH</span>
-          <span class="word-meaning">Carpet · فرش · The Ground You Walk On</span>
-        </div>
-        <div class="word-row">
-          <span class="word-name">SABR</span>
-          <span class="word-meaning">Patience · صبر · The Virtue of Strength</span>
-        </div>
-        <div class="word-row">
-          <span class="word-name">YAAD</span>
-          <span class="word-meaning">Memory · याद · What You Never Forget</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="heritage-visual">
-      <div class="heritage-circle-2"></div>
-      <div class="heritage-circle"></div>
-      <div class="heritage-circle-3"></div>
-      <div class="heritage-center-text">
-        <span class="big">भारत</span>
-        <span class="sub">India · The Origin</span>
-      </div>
-    </div>
-  </div>
+<!-- NEWSLETTER — with Jali lattice background -->
+<section class="newsletter">
+  <div class="eyebrow" style="justify-content:center;">Stay in the Know</div>
+  <h2 class="newsletter-h">Join the <em>Tribe</em></h2>
+  <p class="newsletter-sub">First access to new drops. Culture stories. No spam, only heritage.</p>
+  <form class="nl-form" action="/contact#contact_form" method="post">
+    <input type="hidden" name="form_type" value="customer">
+    <input type="hidden" name="utf8" value="✓">
+    <input class="nl-input" type="email" name="contact[email]" placeholder="Your email address" required aria-label="Email address">
+    <button class="nl-btn" type="submit">Subscribe</button>
+  </form>
+  <p class="nl-note">No spam. Just culture. Unsubscribe anytime.</p>
 </section>
 
-<!-- MANIFESTO -->
-<section class="manifesto-section" style="border:none;">
-  <p class="manifesto-quote reveal">
-    "The only way you support<br>your culture is by<br><strong>wearing KNISH.</strong>"
-  </p>
-  <p class="manifesto-sub reveal reveal-delay-1">— KNISH® · Made in India · Est. 2024</p>
-  <div style="margin-top:48px;" class="reveal reveal-delay-2">
-    <a href="#" class="btn-primary">Shop The Collection</a>
-  </div>
-</section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-top">
+  <!-- Decorative ornamental border -->
+  <div class="footer-ornament">
+    <svg viewBox="0 0 800 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <g fill="none" stroke="#B8923A" stroke-width="0.9">
+        <path d="M0 28 Q20 6 40 28 Q60 6 80 28 Q100 6 120 28 Q140 6 160 28 Q180 6 200 28 Q220 6 240 28 Q260 6 280 28 Q300 6 320 28 Q340 6 360 28 Q380 6 400 28 Q420 6 440 28 Q460 6 480 28 Q500 6 520 28 Q540 6 560 28 Q580 6 600 28 Q620 6 640 28 Q660 6 680 28 Q700 6 720 28 Q740 6 760 28 Q780 6 800 28"/>
+        <circle cx="20" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="60" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="100" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="140" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="180" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="220" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="260" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="300" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="340" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="380" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="420" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="460" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="500" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="540" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="580" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="620" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="660" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="700" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="740" cy="6" r="2" fill="#B8923A"/>
+        <circle cx="780" cy="6" r="2" fill="#B8923A"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="footer-grid">
     <div>
-      <div class="footer-brand-name">KNISH®</div>
-      <p class="footer-tagline">Culture & Heritage, Made in India, Worn Global. The fusion of Indian culture with premium streetwear.</p>
-      <div class="footer-social">
-        <a href="#" class="social-link">Instagram</a>
-        <a href="#" class="social-link">TikTok</a>
+      <img src="https://knish.uk/cdn/shop/files/Logo-10.png" alt="KNISH®" class="footer-logo" loading="lazy">
+      <p class="footer-tagline">Culture &amp; Heritage, Made in India,<br>Worn Global. The fusion of Indian<br>culture with streetwear.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/knish.uk/" class="fs-btn" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="fs-btn" aria-label="TikTok">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.26 6.26 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.71a8.17 8.17 0 0 0 4.78 1.53V6.79a4.85 4.85 0 0 1-1.01-.1z"/></svg>
+        </a>
+        <a href="https://wa.me/447000000000" class="fs-btn" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
       </div>
     </div>
     <div>
-      <p class="footer-col-title">Collection</p>
+      <div class="footer-col-h">Shop</div>
       <ul class="footer-links">
-        <li><a href="#">Ancestral</a></li>
-        <li><a href="#">Baagh</a></li>
-        <li><a href="#">Farsh</a></li>
-        <li><a href="#">Sabr</a></li>
-        <li><a href="#">Yaad</a></li>
+        <li><a href="/collections/all">All Products</a></li>
+        <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+        <li><a href="/products/ancestral">Ancestral</a></li>
+        <li><a href="/products/baagh">Baagh</a></li>
+        <li><a href="/products/farsh">Farsh</a></li>
+        <li><a href="/products/sabr">Sabr</a></li>
+        <li><a href="/products/yaad">Yaad</a></li>
       </ul>
     </div>
     <div>
-      <p class="footer-col-title">Brand</p>
+      <div class="footer-col-h">Brand</div>
       <ul class="footer-links">
-        <li><a href="#">About KNISH</a></li>
-        <li><a href="#">Heritage</a></li>
-        <li><a href="#">Made in India</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><a href="/pages/about">About KNISH</a></li>
+        <li><a href="#celebrity-tribe">Celebrity Tribe</a></li>
+        <li><a href="/blogs/news">Stories</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+        <li><a href="https://www.instagram.com/knish.uk/" target="_blank">Instagram</a></li>
       </ul>
     </div>
     <div>
-      <p class="footer-col-title">Support</p>
+      <div class="footer-col-h">Help</div>
       <ul class="footer-links">
-        <li><a href="#">Shipping</a></li>
-        <li><a href="#">Returns</a></li>
-        <li><a href="#">Size Guide</a></li>
-        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="/policies/shipping-policy">Shipping</a></li>
+        <li><a href="/policies/refund-policy">Returns</a></li>
+        <li><a href="/pages/sizing-guide">Size Guide</a></li>
+        <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/policies/terms-of-service">Terms of Service</a></li>
       </ul>
     </div>
   </div>
+
   <div class="footer-bottom">
-    <p class="footer-copy">© 2026 KNISH® · All Rights Reserved · United Kingdom</p>
-    <p class="footer-copy">Culture & Heritage · Made in India · Worn Global</p>
+    <div class="footer-copy">© 2026 KNISH® — All Rights Reserved. Made in India.</div>
+    <div class="payment-row">
+      <span class="pay-chip">Visa</span>
+      <span class="pay-chip">Mastercard</span>
+      <span class="pay-chip">PayPal</span>
+      <span class="pay-chip">Apple Pay</span>
+      <span class="pay-chip">Klarna</span>
+    </div>
+    <div class="footer-legal">
+      <a href="/policies/privacy-policy">Privacy</a>
+      <a href="/policies/terms-of-service">Terms</a>
+      <a href="/policies/shipping-policy">Shipping</a>
+    </div>
   </div>
 </footer>
 
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/447000000000?text=Hi! I want to know more about KNISH" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+
 <script>
-// CURSOR
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mx = 0, my = 0, rx = 0, ry = 0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
-
-function animateRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '20px';
-    cursor.style.height = '20px';
-    ring.style.width = '56px';
-    ring.style.height = '56px';
-    ring.style.borderColor = 'rgba(201,169,110,0.7)';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px';
-    cursor.style.height = '10px';
-    ring.style.width = '36px';
-    ring.style.height = '36px';
-    ring.style.borderColor = 'rgba(201,169,110,0.4)';
-  });
-});
-
-// NAV SCROLL
-const nav = document.getElementById('mainNav');
+const hdr = document.getElementById('siteHeader');
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 80) nav.classList.add('scrolled');
-  else nav.classList.remove('scrolled');
+  hdr.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
 });
 
-// SCROLL REVEAL
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); }
+const tribeRow = document.getElementById('tribeRow');
+document.getElementById('tNext')?.addEventListener('click', () => tribeRow.scrollBy({ left: 380, behavior: 'smooth' }));
+document.getElementById('tPrev')?.addEventListener('click', () => tribeRow.scrollBy({ left: -380, behavior: 'smooth' }));
+
+document.querySelectorAll('.tribe-f').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tribe-f').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
   });
-}, { threshold: 0.1 });
-reveals.forEach(el => observer.observe(el));
+});
+
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 </script>
+
 </body>
 </html>
